@@ -24,6 +24,30 @@
           "value": "本题比较将图能量分给各顶点的两种规则。例 3.9 用三顶点路径否证逐顶点相等性。例 5.3 说明同一路径的沙普利分配属于核，而核成员性质是猜想 3.10 另行提出的问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has no vertex at which to evaluate the allocation. The sum includes the empty predecessor and the predecessor of size n − 1 with the corresponding 0! factor.",
+        "correspondence": {
+          "conclusion": "The proposition asserts pointwise equality of the vertex energy and the Shapley payoff. Example 3.9 gives an explicit counterexample to it.",
+          "correspondence": "Graph relabeling simultaneously permutes adjacency rows and columns, diagonal entries and predecessor coalitions. The real adjacency matrix is symmetric, so AA* and A*A agree and the real positive semidefinite square root is also the complex one. The trace counts absolute adjacency eigenvalues with multiplicity. Each predecessor omits the given vertex, so the factorial arguments are the source's integer values.",
+          "definitions": "Sections 2.1 and 2.2 define the graph domain, adjacency energy and the diagonal vertex energy. Section 2.4 defines the Shapley coefficient and marginal contribution. Definition 3.1 gives the energy of the induced graph as a coalition's worth.",
+          "hypotheses": "Every finite simple undirected graph and each of its vertices are allowed. No connectivity or degree assumption is imposed.",
+          "reviewer": "site-review-g4sXoWTI32Mn6txxfHrWA3ZYSj5H_ZHH61XM2Yf32vw",
+          "scope": "Ordinary graph energy, p = 1. Theorem 3.8 records shared axioms, Example 3.9 answers the equality question, and Conjecture 3.10 asks about core membership.",
+          "source_statement": "Gerardo Arizmendi and Octavio Arizmendi, The graph energy game, arXiv:2012.14114v2, §3.2, pp. 7–8, unnumbered question before Theorem 3.8 and its answer in Example 3.9."
+        },
+        "dependencies": "Mathlib real matrix order and continuous functional calculus, simple graph adjacency matrices, finite subsets and natural factorials.",
+        "domains": "Natural graph sizes, vertices in Fin n, finite coalitions and real worths and allocations.",
+        "evidence": {
+          "audit_sha256": "fc341185f6f0d22b5a2deac704ab3aef8f4b544c826e7994694df1ee4171bd36",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b11ae06658fc0d0481f688aed1b2f985ee37429231c140319bae9ecf4493dea"
+        },
+        "nonvacuity": "The domain contains P₃, whose center has vertex energy √2 and Shapley payoff (2 + 2√2)/3.",
+        "preparer": "site-publication-960b77dd64396f647d870dc83f2b79eb3b212509",
+        "reviewer": "site-review-g4sXoWTI32Mn6txxfHrWA3ZYSj5H_ZHH61XM2Yf32vw",
+        "source_sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71",
+        "target_digest": "3eae401278fc7abb7a30738caeac32f939f9b7876d05f8f6bf3e5cba4e333c10"
+      },
       "source": {
         "authors": [
           "Gerardo Arizmendi",
@@ -35,7 +59,7 @@
         "revision": "960b77dd64396f647d870dc83f2b79eb3b212509",
         "sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3eae401278fc7abb7a30738caeac32f939f9b7876d05f8f6bf3e5cba4e333c10"
     }
   }
