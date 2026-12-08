@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the vertex quantification is vacuous. Singleton graphs are included.",
+      "clause": "graph-domain",
+      "conclusion": "Every finite graph in §2.1 is represented after relabeling.",
+      "definitions": "SimpleGraph has symmetric and irreflexive adjacency.",
+      "dependencies": "Mathlib SimpleGraph and finite labeling.",
+      "hypotheses": "Finiteness, simplicity and undirectedness.",
+      "nonvacuity": "The domain includes the two-edge path P₃ on Fin 3 and all of its vertices, as in Example 3.9.",
+      "quantifiers": "All natural sizes, all simple graphs on Fin n and all vertices of each graph.",
+      "scope_and_credit": "§2.1, p. 2, Gerardo Arizmendi and Octavio Arizmendi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has a zero row and column in |A|.",
+      "clause": "vertex-energy",
+      "conclusion": "The same vertex energy is used on both sides of a change of graph labels.",
+      "definitions": "The diagonal of CFC.sqrt (Aᴴ * A) is the diagonal of |A| in Definition 2.1 because A is real symmetric.",
+      "dependencies": "Mathlib adjacency, matrix order and CFC square root.",
+      "hypotheses": "Finite graph with real symmetric adjacency. Aᴴ * A is positive semidefinite.",
+      "nonvacuity": "The center of P₃ has vertex energy √2.",
+      "quantifiers": "At every vertex of the full graph.",
+      "scope_and_credit": "§2.2 and Definition 2.1, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty coalition and singleton coalitions have worth 0. The grand coalition has the graph's energy.",
+      "clause": "coalition-worth",
+      "conclusion": "The game's worth is the ordinary energy of precisely that induced subgraph.",
+      "definitions": "G.induce restricts adjacency to the coalition. The trace of the positive square root of the squared adjacency equals the sum of absolute eigenvalues with multiplicity.",
+      "dependencies": "Mathlib induced graphs and Hermitian spectral calculus. The trace equality compiled independently.",
+      "hypotheses": "The induced graph is finite, simple and undirected.",
+      "nonvacuity": "The P₃ edge coalitions each have worth 2.",
+      "quantifiers": "Every finite coalition of the graph's vertices.",
+      "scope_and_credit": "Definition 3.1, p. 5, and §2.2, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty predecessor and the predecessor of size n − 1 occur with weights 1/n for n ≥ 1.",
+      "clause": "shapley-value",
+      "conclusion": "The code sums the same weighted marginal contributions as §2.4.",
+      "definitions": "The real weight is |S|!(n − |S| − 1)!/n!, multiplied by w(S ∪ {i}) − w(S).",
+      "dependencies": "Powerset of Finset.univ.erase i, natural factorials and real coercions.",
+      "hypotheses": "The predecessor omits i and hence |S| ≤ n − 1, agreeing with the source's factorial argument.",
+      "nonvacuity": "The P₃ center has two one-vertex predecessor contributions of 2 and a two-vertex predecessor contribution of 2√2.",
+      "quantifiers": "All subsets of the vertices other than the given player appear exactly once.",
+      "scope_and_credit": "The factorial-weighted payoff is given by the two authors in §2.4, p. 4, and used in Example 3.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite graph domain includes paths, with exactly the two expected edges for the counterexample.",
+      "clause": "pointwise-equality",
+      "conclusion": "The frozen target asserts the positive universal equality. The complete disproof specializes it to the center of P₃ and derives √2 = 2.",
+      "definitions": "The vertex energy is that of the ambient graph and the Shapley allocation uses that graph's coalition worth.",
+      "dependencies": "Uses the preceding four clauses. The submitted solution uses only Target and its Mathlib imports.",
+      "hypotheses": "Ordinary energy and no additional graph restrictions.",
+      "nonvacuity": "Example 3.9 yields √2 < (2 + 2√2)/3 at the center. Example 5.3 verifies the core property for that allocation.",
+      "quantifiers": "Every graph in the domain and every vertex of each graph.",
+      "scope_and_credit": "Arizmendi and Arizmendi, arXiv v1 and v2, §3.2, pp. 7–8. Example 3.9 settles equality. Conjecture 3.10 treats the distinct core membership assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b11ae06658fc0d0481f688aed1b2f985ee37429231c140319bae9ecf4493dea",
+  "repository": "lean4human/L4H-20261208-133737-349D-VertexEnergyShapleyCoincidence",
+  "reviewer_operation": "site-review-g4sXoWTI32Mn6txxfHrWA3ZYSj5H_ZHH61XM2Yf32vw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, bilingual publication and exact Target.lean retain the graph domain, diagonal vertex energy, induced-subgraph worth, Shapley formula and positive equality direction. The v1 and v2 preprints both attribute the question and the complete P₃ counterexample to Gerardo Arizmendi and Octavio Arizmendi. The written-result registration credits Example 3.9. An independent Lean build checks the equivalence of the trace and spectral energy and derives the negation of the frozen proposition using the center of P₃.",
+  "source_digest": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71",
+  "target_id": "proposition"
+}
