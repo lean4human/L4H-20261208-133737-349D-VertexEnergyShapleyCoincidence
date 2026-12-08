@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-133737-349D-VertexEnergyShapleyCoincidence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G=(V,E)\\) be a finite simple undirected graph and let \\(A(H)\\) denote the adjacency matrix of a graph \\(H\\). Put \\(n=|V|\\) and \\(|A(H)|=(A(H)^{\\mathsf T}A(H))^{1/2}\\), using the positive semidefinite square root. Define the energy of a vertex \\(i\\) and the worth of a coalition \\(S\\subseteq V\\) by\n\\[\n\\mathcal E_G(i)=|A(G)|_{ii},\\qquad w_G(S)=\\operatorname{tr}|A(G[S])|,\n\\]\nwhere \\(G[S]\\) is the induced subgraph on \\(S\\). The trace equals the sum of absolute adjacency eigenvalues counted with multiplicity. The Shapley value at \\(i\\) is\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\nDoes \\(\\mathcal E_G(i)=\\phi_i(w_G)\\) hold for every such graph \\(G\\) and every vertex \\(i\\in V\\)?",
+          "title": "Arizmendi–Arizmendi’s question on vertex energy and the Shapley value",
+          "value": "The question compares two ways of allocating graph energy to individual vertices. Example 3.9 resolves the equality question on a three-vertex path. Example 5.3 shows that the Shapley allocation of that same path belongs to the core, the separate property considered in Conjecture 3.10."
+        },
+        "zh": {
+          "statement": "设 \\(G=(V,E)\\) 为有限无向简单图，记图 \\(H\\) 的邻接矩阵为 \\(A(H)\\)。令 \\(n=|V|\\)，并记 \\(|A(H)|=(A(H)^{\\mathsf T}A(H))^{1/2}\\)，其中矩阵平方根取半正定平方根。顶点 \\(i\\) 的能量与联盟 \\(S\\subseteq V\\) 的收益分别定义为\n\\[\n\\mathcal E_G(i)=|A(G)|_{ii},\\qquad w_G(S)=\\operatorname{tr}|A(G[S])|,\n\\]\n其中 \\(G[S]\\) 是 \\(S\\) 诱导的子图。这个迹等于邻接矩阵特征值的绝对值之和，特征值按重数计。顶点 \\(i\\) 的沙普利值为\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\n是否对每个这样的图 \\(G\\) 和每个顶点 \\(i\\in V\\) 都有 \\(\\mathcal E_G(i)=\\phi_i(w_G)\\)？",
+          "title": "Arizmendi–Arizmendi 关于顶点能量与沙普利值是否相等的问题",
+          "value": "本题比较将图能量分给各顶点的两种规则。例 3.9 用三顶点路径否证逐顶点相等性。例 5.3 说明同一路径的沙普利分配属于核，而核成员性质是猜想 3.10 另行提出的问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gerardo Arizmendi",
+          "Octavio Arizmendi"
+        ],
+        "locator": "Gerardo Arizmendi and Octavio Arizmendi, The graph energy game, arXiv:2012.14114v2, §3.2, pp. 7–8. The unnumbered question precedes Theorem 3.8. Example 3.9 on p. 8 answers it.",
+        "path": "README.md",
+        "prior_credit": "Gerardo Arizmendi and Octavio Arizmendi posed the question and gave the complete three-vertex-path counterexample in Example 3.9, already in arXiv v1 (28 December 2020) and retained in v2. At the middle vertex, the energy is \\(\\sqrt{2}\\) and the Shapley value is \\((2+2\\sqrt{2})/3\\).",
+        "revision": "960b77dd64396f647d870dc83f2b79eb3b212509",
+        "sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71"
+      },
+      "state": "preparing",
+      "target_digest": "3eae401278fc7abb7a30738caeac32f939f9b7876d05f8f6bf3e5cba4e333c10"
+    }
+  }
 }
