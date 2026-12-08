@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite simple undirected graph",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal E_G(i)=|A(G)|_{ii}",
+      "id": "vertex-energy",
+      "lean_fragment": "(absAdj G) i i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "w_G(S)=\\operatorname{tr}|A(G[S])|",
+      "id": "coalition-worth",
+      "lean_fragment": "(absAdj (G.induce (S : Set V))).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}",
+      "id": "shapley-value",
+      "lean_fragment": "∑ S ∈ (Finset.univ.erase i).powerset,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does \\(\\mathcal E_G(i)=\\phi_i(w_G)\\) hold for every such graph \\(G\\) and every vertex \\(i\\in V\\)?",
+      "id": "pointwise-equality",
+      "lean_fragment": "ArizmendiCoincidence.vertexEnergy G i =\n      ArizmendiCoincidence.shapley (ArizmendiCoincidence.worth G) i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-960b77dd64396f647d870dc83f2b79eb3b212509",
+  "reading": {
+    "en": {
+      "contribution": "The unnumbered question asks whether these two allocations agree at every vertex of every finite simple undirected graph. Example 3.9 settles the question by computing different values on the three-vertex path.",
+      "credit": "Gerardo Arizmendi and Octavio Arizmendi posed the question and supplied the three-vertex-path counterexample in arXiv:2012.14114v1 (28 December 2020), retained in v2, §3.2, pp. 7–8.",
+      "motivation": "The graph energy game has two vertex allocations to compare. One comes from the diagonal of the matrix absolute value and the other averages a player's marginal contribution across coalitions.",
+      "statement": "Let \\(G=(V,E)\\) be a finite simple undirected graph and let \\(A(H)\\) denote the adjacency matrix of a graph \\(H\\). Put \\(n=|V|\\) and \\(|A(H)|=(A(H)^{\\mathsf T}A(H))^{1/2}\\), using the positive semidefinite square root. Define the energy of a vertex \\(i\\) and the worth of a coalition \\(S\\subseteq V\\) by\n\\[\n\\mathcal E_G(i)=|A(G)|_{ii},\\qquad w_G(S)=\\operatorname{tr}|A(G[S])|,\n\\]\nwhere \\(G[S]\\) is the induced subgraph on \\(S\\). The trace equals the sum of absolute adjacency eigenvalues counted with multiplicity. The Shapley value at \\(i\\) is\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\nDoes \\(\\mathcal E_G(i)=\\phi_i(w_G)\\) hold for every such graph \\(G\\) and every vertex \\(i\\in V\\)?",
+      "title": "Arizmendi–Arizmendi’s question on vertex energy and the Shapley value"
+    },
+    "zh": {
+      "contribution": "原文问两种分配是否在每个有限无向简单图的每个顶点相等。例 3.9 计算出三顶点路径上的两种值有差异，解决了这个问题。",
+      "credit": "Gerardo Arizmendi 与 Octavio Arizmendi 在 arXiv:2012.14114v1（2020 年 12 月 28 日）提出问题并给出三顶点路径反例，v2 第 7–8 页 §3.2 保留了提问与反例。",
+      "motivation": "图能量博弈给出两种顶点分配。顶点能量来自邻接矩阵绝对值的对角元，沙普利值是该顶点的联盟边际收益的加权平均。",
+      "statement": "设 \\(G=(V,E)\\) 为有限无向简单图，记图 \\(H\\) 的邻接矩阵为 \\(A(H)\\)。令 \\(n=|V|\\)，并记 \\(|A(H)|=(A(H)^{\\mathsf T}A(H))^{1/2}\\)，其中矩阵平方根取半正定平方根。顶点 \\(i\\) 的能量与联盟 \\(S\\subseteq V\\) 的收益分别定义为\n\\[\n\\mathcal E_G(i)=|A(G)|_{ii},\\qquad w_G(S)=\\operatorname{tr}|A(G[S])|,\n\\]\n其中 \\(G[S]\\) 是 \\(S\\) 诱导的子图。这个迹等于邻接矩阵特征值的绝对值之和，特征值按重数计。顶点 \\(i\\) 的沙普利值为\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\n是否对每个这样的图 \\(G\\) 和每个顶点 \\(i\\in V\\) 都有 \\(\\mathcal E_G(i)=\\phi_i(w_G)\\)？",
+      "title": "Arizmendi–Arizmendi 关于顶点能量与沙普利值是否相等的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-133737-349D-VertexEnergyShapleyCoincidence",
+  "review_scope": {
+    "boundary_cases": "The empty graph has no vertex at which to evaluate the allocation. The sum includes the empty predecessor and the predecessor of size n − 1 with the corresponding 0! factor.",
+    "correspondence": {
+      "conclusion": "The proposition asserts pointwise equality of the vertex energy and the Shapley payoff. Example 3.9 gives an explicit counterexample to it.",
+      "correspondence": "Graph relabeling simultaneously permutes adjacency rows and columns, diagonal entries and predecessor coalitions. The real adjacency matrix is symmetric, so AA* and A*A agree and the real positive semidefinite square root is also the complex one. The trace counts absolute adjacency eigenvalues with multiplicity. Each predecessor omits the given vertex, so the factorial arguments are the source's integer values.",
+      "definitions": "Sections 2.1 and 2.2 define the graph domain, adjacency energy and the diagonal vertex energy. Section 2.4 defines the Shapley coefficient and marginal contribution. Definition 3.1 gives the energy of the induced graph as a coalition's worth.",
+      "hypotheses": "Every finite simple undirected graph and each of its vertices are allowed. No connectivity or degree assumption is imposed.",
+      "reviewer": "site-review-g4sXoWTI32Mn6txxfHrWA3ZYSj5H_ZHH61XM2Yf32vw",
+      "scope": "Ordinary graph energy, p = 1. Theorem 3.8 records shared axioms, Example 3.9 answers the equality question, and Conjecture 3.10 asks about core membership.",
+      "source_statement": "Gerardo Arizmendi and Octavio Arizmendi, The graph energy game, arXiv:2012.14114v2, §3.2, pp. 7–8, unnumbered question before Theorem 3.8 and its answer in Example 3.9."
+    },
+    "dependencies": "Mathlib real matrix order and continuous functional calculus, simple graph adjacency matrices, finite subsets and natural factorials.",
+    "domains": "Natural graph sizes, vertices in Fin n, finite coalitions and real worths and allocations.",
+    "nonvacuity": "The domain contains P₃, whose center has vertex energy √2 and Shapley payoff (2 + 2√2)/3.",
+    "preparer": "site-publication-960b77dd64396f647d870dc83f2b79eb3b212509",
+    "reviewer": "site-review-g4sXoWTI32Mn6txxfHrWA3ZYSj5H_ZHH61XM2Yf32vw",
+    "source_sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71",
+    "target_digest": "3eae401278fc7abb7a30738caeac32f939f9b7876d05f8f6bf3e5cba4e333c10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerardo Arizmendi",
+      "Octavio Arizmendi"
+    ],
+    "locator": "Gerardo Arizmendi and Octavio Arizmendi, The graph energy game, arXiv:2012.14114v2, §3.2, pp. 7–8. The unnumbered question precedes Theorem 3.8. Example 3.9 on p. 8 answers it.",
+    "path": "README.md",
+    "prior_credit": "Gerardo Arizmendi and Octavio Arizmendi posed the question and gave the complete three-vertex-path counterexample in Example 3.9, already in arXiv v1 (28 December 2020) and retained in v2. At the middle vertex, the energy is \\(\\sqrt{2}\\) and the Shapley value is \\((2+2\\sqrt{2})/3\\).",
+    "revision": "960b77dd64396f647d870dc83f2b79eb3b212509",
+    "sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71"
+  },
+  "source_digest": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71",
+  "sources": {
+    "README.md": {
+      "sha256": "18d1559829dcc3eecd722b714df2fa51743606e92144b8fce6e644e02be76e71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Data.Nat.Factorial.Basic\n\nopen scoped BigOperators MatrixOrder\n\n/-- The matrix absolute value of the adjacency matrix, the positive\nsemidefinite square root of its adjoint times itself. -/\nnoncomputable def ArizmendiCoincidence.absAdj {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) : Matrix V V ℝ :=\n  let A := @SimpleGraph.adjMatrix ℝ V G (fun i j => Classical.propDecidable (G.Adj i j)) _ _\n  CFC.sqrt (A.conjTranspose * A)\n\n/-- Definition 2.1: the diagonal of the adjacency matrix absolute value. -/\nnoncomputable def ArizmendiCoincidence.vertexEnergy {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (i : V) : ℝ :=\n  (absAdj G) i i\n\n/-- Definition 3.1: the energy of the induced subgraph, given by the\ntrace of its adjacency matrix absolute value. -/\nnoncomputable def ArizmendiCoincidence.worth {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) (S : Finset V) : ℝ :=\n  (absAdj (G.induce (S : Set V))).trace\n\n/-- Section 2.4: the factorial-weighted marginal contributions over\nall subsets of the other vertices. -/\nnoncomputable def ArizmendiCoincidence.shapley {V : Type} [Fintype V] [DecidableEq V]\n    (w : Finset V → ℝ) (i : V) : ℝ :=\n  ∑ S ∈ (Finset.univ.erase i).powerset,\n    ((Nat.factorial S.card : ℝ) *\n      (Nat.factorial (Fintype.card V - S.card - 1) : ℝ) /\n      (Nat.factorial (Fintype.card V) : ℝ)) * (w (insert i S) - w S)\n\n/-- Arizmendi–Arizmendi, arXiv:2012.14114v2, §3.2, pp. 7–8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : Fin n),\n    ArizmendiCoincidence.vertexEnergy G i =\n      ArizmendiCoincidence.shapley (ArizmendiCoincidence.worth G) i\n",
+    "state": "preparing",
+    "target_digest": "3eae401278fc7abb7a30738caeac32f939f9b7876d05f8f6bf3e5cba4e333c10"
+  },
+  "target_id": "proposition"
+}
